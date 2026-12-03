@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hegzor | Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  /* ---------- keyframes ---------- */
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+  @keyframes spaceIn   { from { opacity: 0; letter-spacing: 1px; } to { opacity: 1; letter-spacing: 8px; } }
+  @keyframes spaceBig  { from { opacity: 0; letter-spacing: 2px; } to { opacity: 1; letter-spacing: 18px; } }
+  @keyframes growLine  { from { width: 0; } to { width: 260px; } }
+  @keyframes fadeUp    { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes floaty    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes bump      { 0% { transform: scale(1); } 40% { transform: scale(1.35); color: #fff; } 100% { transform: scale(1); } }
+  @keyframes pop       { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+  @keyframes shine     { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes spin      { to { transform: rotate(360deg); } }
+  @keyframes twinkle   { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes glowPulse { 0%,100% { text-shadow: 0 0 6px rgba(212,175,55,.2); } 50% { text-shadow: 0 0 20px rgba(246,226,122,.85); } }
+  @keyframes floatUp   { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-64px) scale(1.5); } }
+
+  /* ---------- base ---------- */
+  body {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 18px; font-weight: 500;
+    color: #c9a24b;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 2px, transparent 2px 7px),
+      linear-gradient(160deg, #111 0%, #2a2a2a 40%, #151515 70%, #0a0a0a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+  /* Optional background image: put it in the images folder as bg.jpg and uncomment: */
+  /* body { background: url('images/bg.jpg') center/cover fixed; } */
+
+  /* dark vignette + warm gold glow */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.14), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(212,175,55,.08), transparent 50%),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%);
+  }
+  #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 30;
+    background: linear-gradient(90deg, #a67c1a, #fff3c4, #d4af37);
+    box-shadow: 0 0 10px #d4af37;
+  }
+  .container { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 20px 16px; }
+
+  .gold-text {
+    background-image: linear-gradient(110deg, #b8862b 20%, #fff3c4 50%, #b8862b 80%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: linear-gradient(180deg, rgba(0,0,0,.96), rgba(10,8,2,.8));
+    padding: 14px 20px; text-align: right;
+    font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 3px;
+    color: #f0a040;
+    box-shadow: 0 6px 24px rgba(0,0,0,.6);
+    animation: slideDown .7s ease both;
+  }
+  header::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, #fff3c4, #d4af37, transparent);
+  }
+  #total { display: inline-block; font-size: 26px; text-shadow: 0 0 14px rgba(240,160,64,.55); }
+
+  /* ---------- brand ---------- */
+  .brand { text-align: center; margin: 14px 0 4px; animation: fadeUp 1s .3s ease both; }
+  .brand .crest { color: #d4af37; font-size: 16px; letter-spacing: 10px; margin-bottom: 4px; animation: twinkle 3s ease-in-out infinite; }
+  .brand h1 { font-family: 'Cinzel', serif; font-size: 48px; letter-spacing: 14px; margin-right: -14px; font-weight: 700; }
+  .brand p { letter-spacing: 7px; font-size: 13px; color: #cdb26a; text-transform: uppercase; margin-top: 2px; }
+  .slogan { margin-top: 10px; font-style: italic; font-size: 24px; color: #f0d68a; letter-spacing: 3px; animation: glowPulse 3s ease-in-out infinite; }
+
+  /* ---------- section titles ---------- */
+  h2.section {
+    text-align: center; letter-spacing: 8px; font-size: 19px;
+    font-family: 'Cinzel', serif; font-weight: 700; color: #e8c766;
+    text-shadow: 0 0 16px rgba(212,175,55,.35);
+    margin: 26px 0 20px;
+    animation: spaceIn 1.2s ease both;
+  }
+  h2.section::before, h2.section::after {
+    content: ''; display: block; height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+  h2.section::before { margin-bottom: 14px; }
+  h2.section::after  { margin-top: 14px; }
+
+  /* ---------- item cards ---------- */
+  .item {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 18px;
+    margin: 26px 0; padding: 16px 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+    border: 1px solid rgba(212,175,55,.28);
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    /* slide-in on scroll */
+    opacity: 0; transform: translateX(-70px);
+    transition: opacity .8s ease, transform .8s ease, border-color .4s, box-shadow .4s;
+  }
+  .item.right { flex-direction: row-reverse; transform: translateX(70px); }
+  .item.show  { opacity: 1; transform: none; }
+  .item:hover { border-color: rgba(240,205,110,.7); box-shadow: 0 14px 40px rgba(0,0,0,.6), 0 0 26px rgba(212,175,55,.22); }
+  /* light streak that sweeps across a card on hover */
+  .item::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255,243,196,.13), transparent);
+    transform: skewX(-20deg); transition: left .9s ease; pointer-events: none;
+  }
+  .item:hover::after { left: 130%; }
+
+  .photo {
+    width: 130px; height: 130px; flex-shrink: 0; background: #222; overflow: hidden;
+    box-shadow: 0 0 26px rgba(212,175,55,.28);
+    transition: border-color .3s;
+    animation: floaty 4s ease-in-out infinite;
+  }
+  #menu1 .item:nth-child(even) .photo, #menu2 .item:nth-child(even) .photo { animation-delay: -2s; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .3s, transform .6s ease; }
+  .photo:hover img { transform: scale(1.12); }
+  .frame { border: 3px double #e0bb55; padding: 6px; }
+  .round { border-radius: 50%; border: 3px solid #b99a62; padding: 5px; }
+  .round img { border-radius: 50%; }
+
+  .info { flex: 1; text-align: center; }
+  .name {
+    font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 6px; font-size: 20px;
+    text-transform: uppercase;
+    background-image: linear-gradient(110deg, #b8862b 30%, #fff3c4 50%, #b8862b 70%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: shine 5s linear infinite;
+  }
+  .price { margin: 6px 0; color: #f0d68a; font-size: 21px; font-style: italic; }
+
+  /* ---------- quantity buttons ---------- */
+  .qty { display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .qty button {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d4af37; background: transparent;
+    color: #d4af37; font-size: 20px; font-family: Georgia, serif; cursor: pointer;
+    transition: transform .15s, box-shadow .2s, background .2s;
+  }
+  .qty button:hover { box-shadow: 0 0 10px #d4af37; transform: scale(1.12); }
+  .qty button:active { background: #d4af37; color: #000; transform: scale(.88); }
+  .qty span { display: inline-block; min-width: 22px; font-size: 20px; color: #fff; }
+  #total.bump, .qty span.bump, #cnt.bump { animation: bump .35s ease; }
+
+  /* ---------- variants ---------- */
+  .variants { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .variants small { letter-spacing: 3px; font-size: 11px; color: #ddd; font-family: 'Cinzel', serif; }
+  .v-btn { cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s; }
+  .v-btn:hover { transform: scale(1.12); }
+  /* colour swatches (pasta) */
+  .v-btn.red, .v-btn.white { width: 26px; height: 40px; border: 2px solid transparent; border-radius: 3px; }
+  .v-btn.red { background: #e00; }
+  .v-btn.white { background: #fff; }
+  .v-btn.active { border-color: #d4af37; box-shadow: 0 0 8px #d4af37; }
+  /* text chips (momos, chai) */
+  .v-btn.chip {
+    padding: 5px 13px; border: 1px solid #8a6d2b; border-radius: 20px;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    color: #e6c36a; background: rgba(0,0,0,.35);
+  }
+  .v-btn.chip.active {
+    background-image: linear-gradient(135deg, #f6e27a, #d4af37 50%, #a67c1a);
+    color: #000; border-color: #f6e27a;
+    box-shadow: 0 0 14px rgba(212,175,55,.65);
+    animation: pop .3s ease;
+  }
+
+  /* ---------- bottom bar ---------- */
+  .bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 12;
+    background: linear-gradient(180deg, rgba(10,8,2,.9), rgba(0,0,0,.97));
+    padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .bar::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, #fff3c4, #d4af37, transparent);
+  }
+  .bar button, #modal .close {
+    font-family: 'Cinzel', serif;
+    background-image: linear-gradient(135deg, #f6e27a, #d4af37 45%, #a67c1a);
+    color: #000; border: none; padding: 10px 22px;
+    font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px; letter-spacing: 2px;
+    transition: transform .15s, box-shadow .2s;
+  }
+  .bar button:hover { box-shadow: 0 0 14px #d4af37; }
+  .bar button:active { transform: scale(.92); }
+  .bar .clear { background-image: none; background-color: transparent; color: #d4af37; border: 1px solid #d4af37; }
+  #cnt {
+    display: inline-block; min-width: 24px; padding: 0 7px; margin-left: 8px;
+    border-radius: 12px; background: #000; color: #f6e27a; font-size: 14px; line-height: 22px;
+  }
+
+  /* floating +1 */
+  .plus1 {
+    position: fixed; z-index: 50; pointer-events: none;
+    color: #f6e27a; font-family: 'Cinzel', serif; font-weight: 700; font-size: 20px;
+    text-shadow: 0 0 10px #d4af37;
+    animation: floatUp .9s ease forwards;
+  }
+
+  /* ---------- order popup ---------- */
+  #modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.8);
+    z-index: 40; align-items: center; justify-content: center;
+  }
+  #modal .box {
+    background: linear-gradient(160deg, #1d1810, #0b0b0b);
+    border: 1px solid #d4af37; border-radius: 16px;
+    box-shadow: 0 0 50px rgba(212,175,55,.25);
+    padding: 24px; width: 90%; max-width: 420px; max-height: 85vh; overflow: auto;
+    animation: pop .3s ease;
+  }
+  #modal h3 { text-align: center; letter-spacing: 4px; margin-bottom: 14px; font-family: 'Cinzel', serif; color: #e8c766; }
+  #modal .row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #555; color: #eee; }
+  #modal .total { margin-top: 14px; font-size: 22px; text-align: right; color: #f0a040; }
+  #modal .fields { margin-top: 14px; display: grid; gap: 8px; }
+  #modal .fields input {
+    width: 100%; padding: 10px; background: #0d0d0d; color: #fff;
+    border: 1px solid #8a6d2b; border-radius: 4px; font-size: 16px; font-family: inherit;
+  }
+  #modal .fields input:focus { outline: none; border-color: #d4af37; box-shadow: 0 0 8px rgba(212,175,55,.5); }
+  #modal .send {
+    margin-top: 14px; width: 100%; padding: 12px; background: #25d366; color: #000;
+    border: none; font-weight: bold; letter-spacing: 3px; font-size: 16px; font-family: 'Cinzel', serif;
+    cursor: pointer; border-radius: 4px; transition: transform .15s, box-shadow .2s;
+  }
+  #modal .send:hover { box-shadow: 0 0 14px #25d366; }
+  #modal .send:active { transform: scale(.96); }
+  #modal .close { margin-top: 12px; width: 100%; padding: 10px; }
+
+  /* ---------- footer ---------- */
+  .foot { text-align: center; margin: 40px 0 10px; color: #cdb26a; font-style: italic; letter-spacing: 3px; font-size: 17px; }
+  .foot .slogan { margin-top: 8px; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#d4af37, #8a6d2b); border-radius: 6px; }
+
+  /* ---------- intro splash ---------- */
+  #splash {
+    position: fixed; inset: 0; z-index: 100; cursor: pointer;
+    background: radial-gradient(circle at center, #1f180a 0%, #000 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .9s ease, visibility .9s;
+  }
+  #splash.hide { opacity: 0; visibility: hidden; }
+  #splash .s-crest { display: inline-block; font-size: 32px; color: #d4af37; animation: spin 6s linear infinite; }
+  #splash h1.gold-text {
+    font-family: 'Cinzel', serif; font-size: 56px; font-weight: 700; margin-right: -18px;
+    animation: spaceBig 1.8s ease both, shine 4s linear infinite;
+  }
+  #splash .s-line { height: 1px; width: 0; margin: 16px 0 12px; background: linear-gradient(90deg, transparent, #d4af37, transparent); animation: growLine 1.6s .6s ease forwards; }
+  #splash .s-tag { letter-spacing: 8px; font-size: 13px; color: #cdb26a; opacity: 0; animation: fadeUp 1s 1.2s ease forwards; }
+  #splash .s-slogan { margin-top: 14px; font-style: italic; font-size: 24px; color: #f0d68a; letter-spacing: 3px; opacity: 0; animation: fadeUp 1s 1.8s ease forwards, glowPulse 3s 2.8s ease-in-out infinite; }
+
+  /* ================= PREMIUM EXTRAS ================= */
+  @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes rotateAng { to { --ang: 360deg; } }
+
+  /* cursor glow (desktop) */
+  #glow {
+    position: fixed; width: 460px; height: 460px; border-radius: 50%;
+    pointer-events: none; z-index: 0; opacity: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(212,175,55,.13), transparent 62%);
+    transition: opacity .6s;
+  }
+  @media (hover: none) { #glow { display: none; } }
+
+  /* category navigation */
+  #nav {
+    position: sticky; top: var(--hh, 62px); z-index: 9;
+    display: flex; gap: 10px; justify-content: center; padding: 10px 12px;
+    overflow-x: auto; scrollbar-width: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,.55));
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(212,175,55,.18);
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav a {
+    flex: 0 0 auto; padding: 6px 18px; text-decoration: none;
+    border: 1px solid rgba(212,175,55,.4); border-radius: 20px;
+    color: #e6c36a; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    transition: background .3s, color .3s, box-shadow .3s, transform .15s;
+  }
+  #nav a:hover { box-shadow: 0 0 12px rgba(212,175,55,.45); }
+  #nav a:active { transform: scale(.94); }
+  #nav a.active {
+    background-image: linear-gradient(135deg, #f6e27a, #d4af37 50%, #a67c1a);
+    color: #000; border-color: #f6e27a; box-shadow: 0 0 16px rgba(212,175,55,.6); font-weight: 700;
+  }
+  h2.section { scroll-margin-top: 150px; }
+
+  /* section titles in animated gold foil */
+  h2.section {
+    background-image: linear-gradient(110deg, #b8862b 20%, #fff3c4 50%, #b8862b 80%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    text-shadow: none; filter: drop-shadow(0 0 8px rgba(212,175,55,.35));
+    animation: spaceIn 1.2s ease both, shine 6s linear infinite;
+  }
+
+  /* cards: mouse spotlight + rotating gold edge on hover */
+  .item {
+    background:
+      radial-gradient(260px circle at var(--mx, 50%) var(--my, -60%), rgba(246,226,122,.11), transparent 65%),
+      linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+  }
+  .item::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--ang), transparent 0 55%, #f6e27a 78%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .4s;
+    animation: rotateAng 3.5s linear infinite;
+  }
+  .item:hover::before { opacity: 1; }
+
+  /* badge + description */
+  .badge {
+    display: inline-block; margin-bottom: 8px; padding: 2px 14px; border-radius: 20px;
+    font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #1a1203;
+    background-image: linear-gradient(110deg, #a67c1a 20%, #fff3c4 50%, #a67c1a 80%);
+    background-size: 200% 100%;
+    box-shadow: 0 0 12px rgba(212,175,55,.5);
+    animation: shine 3s linear infinite;
+  }
+  .desc { max-width: 250px; margin: 5px auto 2px; font-size: 16px; font-style: italic; line-height: 1.25; color: #bfa968; }
+
+  /* back to top */
+  #toTop {
+    position: fixed; right: 16px; bottom: 84px; z-index: 12;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid #d4af37; background: rgba(0,0,0,.82); color: #d4af37; font-size: 18px; cursor: pointer;
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .3s, transform .3s, visibility .3s, box-shadow .2s;
+  }
+  #toTop.show { opacity: 1; visibility: visible; transform: none; }
+  #toTop:hover { box-shadow: 0 0 14px #d4af37; }
+
+  /* receipt popup */
+  #modal .orn { text-align: center; color: #d4af37; letter-spacing: 10px; font-size: 14px; margin-bottom: 4px; }
+  #modal .rdate { text-align: center; color: #9d8a55; font-size: 14px; font-style: italic; letter-spacing: 1px; margin-bottom: 12px; }
+
+  @media (max-width: 480px) {
+    #nav { justify-content: flex-start; gap: 8px; }
+    #nav a { font-size: 12px; letter-spacing: 1.5px; padding: 5px 13px; }
+    .desc { font-size: 15px; max-width: 200px; }
+  }
+
+  /* ================= SEARCH ================= */
+  #nav { flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; padding: 8px 12px; }
+  #nav .pills { display: flex; gap: 10px; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+  #nav .pills::-webkit-scrollbar { display: none; }
+  h2.section { scroll-margin-top: calc(var(--hh, 62px) + var(--nh, 96px) + 12px); }
+
+  #searchRow { position: relative; display: flex; align-items: center; width: 100%; max-width: 520px; margin: 0 auto; }
+  #searchRow .ico { position: absolute; left: 15px; color: #d4af37; pointer-events: none; }
+  #search {
+    width: 100%; padding: 10px 42px 10px 42px;
+    background: rgba(0,0,0,.6); color: #fff;
+    border: 1px solid rgba(212,175,55,.45); border-radius: 26px;
+    font-family: inherit; font-size: 18px;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  #search::placeholder { color: #9d8a55; font-style: italic; }
+  #search:focus { outline: none; border-color: #f6e27a; box-shadow: 0 0 16px rgba(212,175,55,.45); }
+  #clearSearch {
+    position: absolute; right: 8px; width: 28px; height: 28px; border: none; border-radius: 50%;
+    background: rgba(212,175,55,.15); color: #d4af37; font-size: 18px; line-height: 1; cursor: pointer; display: none;
+  }
+  #clearSearch:hover { background: #d4af37; color: #000; }
+
+  .item.hide, h2.section.hide { display: none !important; }
+
+  #noResults { display: none; text-align: center; margin: 50px 0; color: #cdb26a; font-style: italic; font-size: 20px; animation: fadeUp .5s ease both; }
+  #noResults .big { font-size: 34px; color: #d4af37; margin-bottom: 6px; }
+  #noResults button {
+    margin-top: 14px; padding: 8px 22px; border-radius: 20px; cursor: pointer;
+    border: 1px solid #d4af37; background: transparent; color: #d4af37;
+    font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 13px;
+  }
+  #noResults button:hover { background: #d4af37; color: #000; }
+
+  @media (max-width: 480px) {
+    #nav .pills { justify-content: flex-start; }
+    #search { font-size: 16px; padding: 9px 40px; }
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 480px) {
+    .photo { width: 105px; height: 105px; }
+    .name { font-size: 16px; letter-spacing: 4px; }
+    .item { padding: 12px; gap: 12px; }
+    .brand h1 { font-size: 36px; letter-spacing: 10px; margin-right: -10px; }
+    #splash h1.gold-text { font-size: 40px; }
+    header { font-size: 15px; }
+    #total { font-size: 22px; }
+    .v-btn.chip { font-size: 14px; padding: 4px 10px; }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .item { opacity: 1 !important; transform: none !important; }
+    #splash .s-tag, #splash .s-slogan { opacity: 1 !important; }
+    #splash .s-line { width: 260px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- intro splash (tap to skip) -->
+<div id="splash">
+  <div class="s-crest">✦</div>
+  <h1 class="gold-text">HEGZOR</h1>
+  <div class="s-line"></div>
+  <p class="s-tag">FINE DINING &nbsp;·&nbsp; CAFÉ</p>
+  <p class="s-slogan">Have a great day !</p>
+</div>
+
+<div id="progress"></div>
+<canvas id="dust"></canvas>
+<div id="glow"></div>
+
+<header>Total Amount : <span id="total">0</span></header>
+
+<nav id="nav">
+  <div id="searchRow">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="search" type="text" placeholder="Search dishes: momos, coffee, pizza…" autocomplete="off" enterkeyhint="search" aria-label="Search the menu">
+    <button id="clearSearch" title="Clear" aria-label="Clear search">×</button>
+  </div>
+  <div class="pills">
+
+  </div>
+</nav>
+
+<div class="container">
+  <div class="brand">
+    <div class="crest">✦ ✦ ✦</div>
+    <h1 class="gold-text">HEGZOR</h1>
+    <p>Fine Dining &nbsp;·&nbsp; Café</p>
+    <div class="slogan">Have a great day !</div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div id="noResults">
+    <div class="big">✦</div>
+    <div>No dishes found for “<span id="noQuery"></span>”</div>
+    <button onclick="clearSearch()">SHOW FULL MENU</button>
+  </div>
+
+  <div class="foot">
+    ✦ &nbsp; Thank you for dining with us &nbsp; ✦
+    <div class="slogan">Have a great day !</div>
+  </div>
+</div>
+
+<button id="toTop" title="Back to top" onclick="scrollTo({ top: 0, behavior: 'smooth' })">▲</button>
+
+<div class="bar">
+  <button class="clear" onclick="clearAll()">CLEAR</button>
+  <button onclick="showOrder()">VIEW ORDER <span id="cnt">0</span></button>
+</div>
+
+<div id="modal">
+  <div class="box">
+    <div class="orn">✦ ✦ ✦</div>
+    <h3>YOUR ORDER</h3>
+    <div class="rdate" id="orderDate"></div>
+    <div id="orderList"></div>
+    <div class="total">Total: ₹<span id="orderTotal">0</span></div>
+
+    <div class="fields">
+      <input id="tableNo" type="text" placeholder="Table number *" inputmode="numeric">
+      <input id="custName" type="text" placeholder="Your name (optional)">
+      <input id="custNote" type="text" placeholder="Note for kitchen (e.g. less spicy)">
+    </div>
+    <button class="send" onclick="sendToKitchen()">SEND TO KITCHEN</button>
+    <button class="close" onclick="closeOrder()">CLOSE</button>
+  </div>
+</div>
+
+<script>
+/* ====== EDIT YOUR MENU HERE ======
+   img      : image path inside the "images" folder (change file names to match yours)
+   price    : price of the item (for items with variants, the price of each variant is used)
+   variants : optional list. Variants with a "color" show colour boxes, others show text buttons.
+*/
+const sections = [
+  { id: 'drinks', title: 'BEVERAGES', pill: 'Beverages', items: [
+    { id: 'chai', name: 'Chai', price: 20, img: 'images/chai.jpg', style: 'frame',
+    variants: [ { label: 'Regular', price: 20 },
+                { label: 'Masala',  price: 25 },
+                { label: 'Ginger',  price: 25 },
+                { label: 'Elaichi', price: 30 } ] },
+    { id: 'coffee',     name: 'Coffee',      price: 40,  img: 'images/coffee.jpg',     style: 'frame' },
+    { id: 'coldcoffee', name: 'Cold Coffee', price: 70,  img: 'images/coldcoffee.jpg', style: 'frame' },
+    { id: 'hotchocolate', name: 'Hot Chocolate', price: 90, img: 'images/hotchocolate.jpg', style: 'frame' }
+  ] },
+  { id: 'shakes', title: 'SHAKES & COOLERS', pill: 'Shakes', items: [
+    { id: 'chocolateshake', name: 'Chocolate Shake', price: 110, img: 'images/chocolateshake.jpg', style: 'frame' },
+    { id: 'butterscotchshake', name: 'Butterscotch Shake', price: 110, img: 'images/butterscotchshake.jpg', style: 'frame' },
+    { id: 'icedtea', name: 'Lemon Iced Tea', price: 70, img: 'images/icedtea.jpg', style: 'frame' },
+    { id: 'mojito', name: 'Virgin Mojito', price: 90, img: 'images/mojito.jpg', style: 'frame' }
+  ] },
+  { id: 'fast', title: 'FAST FOOD', pill: 'Fast Food', items: [
+    { id: 'pizza',      name: 'Pizza',       price: 150, img: 'images/pizza.jpg',      style: 'frame' },
+    { id: 'sandwich',   name: 'Sandwich',    price: 60,  img: 'images/sandwich.jpg',   style: 'frame' },
+    { id: 'burger',     name: 'Burger',      price: 80,  img: 'images/burger.jpg',     style: 'frame' }
+  ] },
+  { id: 'chinese', title: 'CHINESE & MORE', pill: 'Chinese', items: [
+    { id: 'noodles',    name: 'Noodles',    price: 80,  img: 'images/noodles.jpg',    style: 'round' },
+    { id: 'pasta',      name: 'Pasta',      price: 100, img: 'images/pasta.jpg',      style: 'round',
+    /* For best results add two photos: images/pasta-red.jpg and images/pasta-white.jpg
+       If they are missing, the normal pasta photo is tinted instead. */
+    variants: [ { label: 'Red Sauce',   color: 'red',   price: 100, ring: '#e00', img: 'images/pasta-red.jpg',   filter: 'none' },
+                { label: 'White Sauce', color: 'white', price: 120, ring: '#fff', img: 'images/pasta-white.jpg', filter: 'sepia(.55) saturate(.5) brightness(1.2) hue-rotate(-12deg)' } ] },
+    { id: 'munchurian', name: 'Munchurian', price: 90,  img: 'images/munchurian.jpg', style: 'round' },
+    { id: 'momos',      name: 'Momos',      price: 70,  img: 'images/momos.jpg',      style: 'round',
+    variants: [ { label: 'Veg',     price: 70  },
+                { label: 'Paneer',  price: 90  },
+                { label: 'Chicken', price: 100 },
+                { label: 'Fried',   price: 110 } ] },
+    { id: 'eggroll',    name: 'Egg Roll',   price: 50,  img: 'images/eggroll.jpg',    style: 'round' },
+    { id: 'friedrice',  name: 'Fried Rice', price: 90,  img: 'images/friedrice.jpg',  style: 'round' }
+  ] },
+  { id: 'main', title: 'MAIN COURSE', pill: 'Main Course', items: [
+    { id: 'paneerbutter', name: 'Paneer Butter Masala', price: 180, img: 'images/paneerbutter.jpg', style: 'round' },
+    { id: 'dalmakhani', name: 'Dal Makhani', price: 150, img: 'images/dalmakhani.jpg', style: 'round' },
+    { id: 'mixveg', name: 'Mix Veg', price: 140, img: 'images/mixveg.jpg', style: 'round' },
+    { id: 'eggcurry', name: 'Egg Curry', price: 130, img: 'images/eggcurry.jpg', style: 'round' },
+    { id: 'butterchicken', name: 'Butter Chicken', price: 240, img: 'images/butterchicken.jpg', style: 'round' },
+    { id: 'chickencurry', name: 'Chicken Curry', price: 220, img: 'images/chickencurry.jpg', style: 'round' },
+    { id: 'biryani', name: 'Chicken Biryani', price: 200, img: 'images/biryani.jpg', style: 'round' },
+    { id: 'paneerbiryani', name: 'Paneer Biryani', price: 180, img: 'images/paneerbiryani.jpg', style: 'round' },
+    { id: 'plainrice', name: 'Plain Rice', price: 80, img: 'images/plainrice.jpg', style: 'round' }
+  ] },
+  { id: 'breads', title: 'BREADS', pill: 'Breads', items: [
+    { id: 'alooparatha', name: 'Aloo Paratha', price: 50, img: 'images/alooparatha.jpg', style: 'frame' },
+    { id: 'plainnaan', name: 'Plain Naan', price: 35, img: 'images/plainnaan.jpg', style: 'frame' },
+    { id: 'garlicnaan', name: 'Garlic Naan', price: 50, img: 'images/garlicnaan.jpg', style: 'frame' },
+    { id: 'lachhaparatha', name: 'Lachha Paratha', price: 45, img: 'images/lachhaparatha.jpg', style: 'frame' },
+    { id: 'tandooriroti', name: 'Tandoori Roti', price: 20, img: 'images/tandooriroti.jpg', style: 'frame' },
+    { id: 'butterroti', name: 'Butter Roti', price: 25, img: 'images/butterroti.jpg', style: 'frame' }
+  ] },
+  { id: 'desserts', title: 'DESSERTS', pill: 'Desserts', items: [
+    { id: 'brownie', name: 'Brownie with Ice Cream', price: 130, img: 'images/brownie.jpg', style: 'frame' },
+    { id: 'lavacake', name: 'Chocolate Lava Cake', price: 110, img: 'images/lavacake.jpg', style: 'frame' },
+    { id: 'gulabjamun', name: 'Gulab Jamun', price: 60, img: 'images/gulabjamun.jpg', style: 'frame' }
+  ] }
+];
+/* ================================= */
+
+const all = sections.flatMap(sec => sec.items);
+const find = id => all.find(x => x.id === id);
+
+/* ====== DESCRIPTIONS & BADGES (edit or delete any line you like) ====== */
+const extras = {
+  chai:       { desc: 'Slow-brewed with fresh milk & aromatic spices' },
+  coffee:     { desc: 'Rich, smooth & freshly brewed' },
+  coldcoffee: { desc: 'Chilled, creamy & swirled with chocolate', badge: 'Signature' },
+  pizza:      { desc: 'Stone-baked, loaded with golden melted cheese', badge: "Chef's Pick" },
+  sandwich:   { desc: 'Grilled golden with fresh garden fillings' },
+  burger:     { desc: 'Juicy patty, melted cheese & crisp greens' },
+  noodles:    { desc: 'Wok-tossed with crunchy vegetables' },
+  pasta:      { desc: 'Al dente, finished in your choice of sauce' },
+  munchurian: { desc: 'Crisp bites in a bold, tangy sauce' },
+  momos:      { desc: 'Served with our fiery red chutney', badge: 'Best Seller' },
+  eggroll:    { desc: 'Soft paratha rolled with egg & onions' },
+  friedrice:  { desc: 'Smoky wok-fried rice with fresh vegetables' },
+  hotchocolate:      { desc: 'Velvety hot cocoa topped with marshmallows' },
+  chocolateshake:    { desc: 'Thick chocolate shake with cream, syrup & cherries', badge: 'Fan Favourite' },
+  butterscotchshake: { desc: 'Creamy shake drizzled with golden caramel' },
+  icedtea:           { desc: 'Chilled lemon tea with fresh mint' },
+  mojito:            { desc: 'Cucumber, mint & lime, sparkling and fresh' },
+  paneerbutter:      { desc: 'Soft paneer in a rich, buttery tomato gravy', badge: 'Best Seller' },
+  dalmakhani:        { desc: 'Black lentils slow-cooked with cream & butter' },
+  mixveg:            { desc: 'Tandoori-spiced seasonal vegetables' },
+  eggcurry:          { desc: 'Boiled eggs in a spicy home-style masala' },
+  butterchicken:     { desc: 'Tender chicken in a creamy tomato gravy', badge: "Chef's Pick" },
+  chickencurry:      { desc: 'Rustic chicken curry, rich and full of spice' },
+  biryani:           { desc: 'Fragrant basmati rice layered with spiced chicken', badge: 'Signature' },
+  paneerbiryani:     { desc: 'Fragrant basmati layered with grilled paneer & peas' },
+  plainrice:         { desc: 'Steamed long-grain basmati rice' },
+  lachhaparatha:     { desc: 'Flaky, layered whole-wheat paratha with butter' },
+  alooparatha:       { desc: 'Stuffed with spiced potato, finished with butter' },
+  plainnaan:         { desc: 'Soft, fluffy tandoor-baked bread' },
+  garlicnaan:        { desc: 'Naan brushed with garlic, butter & coriander' },
+  tandooriroti:      { desc: 'Whole-wheat roti baked in the tandoor' },
+  butterroti:        { desc: 'Soft roti topped with a knob of butter' },
+  brownie:           { desc: 'Warm walnut brownie, vanilla ice cream & chocolate', badge: 'Must Try' },
+  lavacake:          { desc: 'Molten chocolate centre with fresh raspberries' },
+  gulabjamun:        { desc: 'Golden dumplings soaked in warm saffron syrup' }
+};
+all.forEach(it => Object.assign(it, extras[it.id]));
+
+const qty = {};        // key "itemId_variantIndex" -> quantity (so each variant keeps its own count)
+const variantSel = {}; // item id -> selected variant index
+
+const curKey = it => it.id + '_' + (variantSel[it.id] || 0);
+
+/* every selected line: { it, vi, n, price, label } */
+function lines() {
+  const out = [];
+  all.forEach(it => {
+    const count = it.variants ? it.variants.length : 1;
+    for (let vi = 0; vi < count; vi++) {
+      const n = qty[it.id + '_' + vi] || 0;
+      if (n > 0) out.push({
+        it, vi, n,
+        price: it.variants ? it.variants[vi].price : it.price,
+        label: it.variants ? it.variants[vi].label : ''
+      });
+    }
+  });
+  return out;
+}
+
+function render(list, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = list.map((it, i) => {
+    const side = i % 2 === 0 ? '' : 'right';
+
+    let variantHTML = '';
+    if (it.variants) {
+      const hasColor = !!it.variants[0].color;
+      const opts = it.variants.map((v, vi) => hasColor
+        ? `<div class="v-btn ${v.color} ${vi === 0 ? 'active' : ''}" title="${v.label}" onclick="pickVariant('${it.id}', ${vi}, this)"></div>`
+        : `<button class="v-btn chip ${vi === 0 ? 'active' : ''}" onclick="pickVariant('${it.id}', ${vi}, this)">${v.label}</button>`
+      ).join('');
+      variantHTML = `<div class="variants">${opts}${hasColor ? '<small>VARIANTS</small>' : ''}</div>`
+                  + (hasColor ? `<div class="price" id="vlabel-${it.id}">${it.variants[0].label}</div>` : '');
+    }
+
+    const ring = (it.variants && it.variants[0].ring) ? `style="border-color:${it.variants[0].ring}"` : '';
+    const firstPrice = it.variants ? it.variants[0].price : it.price;
+
+    return `
+    <div class="item ${side}">
+      <div class="photo ${it.style}" id="photo-${it.id}" ${ring}><img id="img-${it.id}" src="${it.img}" data-id="${it.id}" data-try="0" alt="${it.name}" onerror="imgFallback(this)"></div>
+      <div class="info">
+        ${it.badge ? `<div class="badge">✦ ${it.badge}</div>` : ''}
+        <div class="name">${it.name}</div>
+        ${it.desc ? `<div class="desc">${it.desc}</div>` : ''}
+        <div class="price" id="price-${it.id}">₹${firstPrice}</div>
+        ${variantHTML}
+        <div class="qty">
+          <button onclick="change('${it.id}', -1, this)">−</button>
+          <span id="q-${it.id}">0</span>
+          <button onclick="change('${it.id}', 1, this)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ====== IMAGE NAMES ======
+   If images/<id>.jpg is missing, the page automatically tries the original photo names below
+   (and .jpeg/.png/.webp/.jfif versions), in upper and lower case. */
+const altNames = {
+  alooparatha: ['aloo_paratha'], brownie: ['brownie_with_ice_cream'], butterchicken: ['butter_chicken'],
+  eggcurry: ['egg_curry'], chocolateshake: ['chocolate_shake'], butterscotchshake: ['butterskotch_milkshake', 'butterscotch_milkshake'],
+  mixveg: ['mix_veg'], garlicnaan: ['garlic_naan'], butterroti: ['butter_roti'], plainnaan: ['plain_naan'],
+  icedtea: ['lemon_iced_tea'], lavacake: ['chocolate_lava_cake'], gulabjamun: ['gulab_jamun'],
+  tandooriroti: ['tandoori_roti'], biryani: ['chicken_biryani'], mojito: ['virgin_mojito', 'virgin_mojito.jg'],
+  dalmakhani: ['dal_makhni', 'dal_makhani'], hotchocolate: ['hot_chocolate'], paneerbutter: ['paneer_butter_masala'],
+  chickencurry: ['chicken_curry'], paneerbiryani: ['paneer_biryani'], plainrice: ['plain_rice'], lachhaparatha: ['lachha_paratha']
+};
+const imgCache = {};
+const extraAlt = {
+  mojito: ['mojito', 'virgin mojito', 'cucumber mojito'],
+  icedtea: ['iced tea', 'ice tea', 'lemon ice tea', 'lemon iced tea', 'chilled iced tea', 'chilled lemon tea', 'lemon tea'],
+  dalmakhani: ['dal makhni', 'daal makhni', 'dal makhani', 'daal makhani'],
+  lavacake: ['chocolatelava cake', 'chocolate lava cake', 'lava cake'],
+  butterscotchshake: ['butterscotch shake', 'butterscotch milkshake', 'butterskotch milkshake'],
+  hotchocolate: ['hot chocolate', 'hot choclate'],
+  biryani: ['chicken biryani'], paneerbiryani: ['paneer biryani'], plainrice: ['plain rice', 'rice']
+};
+function candidates(id) {
+  if (imgCache[id]) return imgCache[id];
+  const it = find(id), out = [], seen = new Set();
+  const raw = [id, it.name, ...(altNames[id] || []), ...(extraAlt[id] || [])];
+  const bases = new Set();
+  raw.forEach(r => {
+    const sp = r.replace(/_/g, ' ');
+    [r, sp, sp.replace(/ /g, ''), sp.replace(/ /g, '_'), sp.replace(/ /g, '-')].forEach(b => {
+      bases.add(b); bases.add(b.toLowerCase());
+      bases.add(b.charAt(0).toUpperCase() + b.slice(1).toLowerCase());
+      bases.add(b.replace(/\b\w/g, c => c.toUpperCase()));
+    });
+  });
+  bases.forEach(b => ['jpg', 'jpeg', 'png', 'webp', 'jfif', 'JPG', 'PNG'].forEach(e => {
+    const p = 'images/' + b + '.' + e;
+    if (p !== it.img && !seen.has(p)) { seen.add(p); out.push(p); }
+  }));
+  return (imgCache[id] = out);
+}
+function imgFallback(el) {
+  const list = candidates(el.dataset.id), n = +el.dataset.try;
+  if (n < list.length) { el.dataset.try = n + 1; el.src = list[n]; }
+  else { el.onerror = null; el.style.visibility = 'hidden'; }
+}
+
+function bumpEl(el) {
+  el.classList.remove('bump');
+  void el.offsetWidth;          // restart the animation
+  el.classList.add('bump');
+}
+
+/* little "+1" that floats up from the button */
+function flyText(btn, text, good) {
+  if (!btn) return;
+  const r = btn.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = 'plus1';
+  s.textContent = text;
+  if (!good) s.style.color = '#ff8a7a';
+  s.style.left = (r.left + r.width / 2 - 10) + 'px';
+  s.style.top = (r.top - 6) + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 900);
+}
+
+function pickVariant(id, vi, btn) {
+  const it = find(id);
+  variantSel[id] = vi;
+  btn.parentElement.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const v = it.variants[vi];
+  document.getElementById('price-' + id).textContent = '₹' + v.price;
+  const vl = document.getElementById('vlabel-' + id);
+  if (vl) vl.textContent = v.label;
+  document.getElementById('q-' + id).textContent = qty[curKey(it)] || 0;   // show this variant's count
+
+  // change the photo + ring colour for the chosen variant (pasta)
+  const imgEl = document.getElementById('img-' + id);
+  const photo = document.getElementById('photo-' + id);
+  if (photo && v.ring) photo.style.borderColor = v.ring;
+  if (imgEl) {
+    imgEl.style.visibility = 'visible';
+    imgEl.style.filter = 'none';
+    if (v.img) {
+      // try the variant's own photo; if it doesn't exist, fall back to the base photo with a colour tint
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = it.img;
+        this.style.visibility = 'visible';
+        this.style.filter = v.filter || 'none';
+      };
+      imgEl.src = v.img;
+    } else if (v.filter) {
+      imgEl.style.filter = v.filter;
+    }
+  }
+}
+
+function change(id, d, btn) {
+  const it = find(id), k = curKey(it);
+  const before = qty[k] || 0;
+  qty[k] = Math.max(0, before + d);
+  if (qty[k] === before) return;                // already 0, nothing to remove
+  const q = document.getElementById('q-' + id);
+  q.textContent = qty[k];
+  bumpEl(q);
+  if (navigator.vibrate) navigator.vibrate(8);   // tiny tap feel on phones
+  flyText(btn, d > 0 ? '+1' : '−1', d > 0);
+  update();
+}
+
+function getTotal() {
+  return lines().reduce((s, l) => s + l.n * l.price, 0);
+}
+
+/* total counts up/down smoothly */
+let shownTotal = 0, animId = 0;
+function animateTotal(to) {
+  const el = document.getElementById('total');
+  const from = shownTotal, t0 = performance.now(), my = ++animId;
+  (function step(t) {
+    if (my !== animId) return;
+    const p = Math.min(1, (t - t0) / 350);
+    shownTotal = Math.round(from + (to - from) * p);
+    el.textContent = shownTotal;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+function update() {
+  animateTotal(getTotal());
+  bumpEl(document.getElementById('total'));
+  const c = document.getElementById('cnt');
+  c.textContent = lines().reduce((s, l) => s + l.n, 0);
+  bumpEl(c);
+}
+
+function clearAll() {
+  Object.keys(qty).forEach(k => delete qty[k]);
+  all.forEach(it => { document.getElementById('q-' + it.id).textContent = 0; });
+  update();
+}
+
+function showOrder() {
+  const rows = lines().map(l => {
+    const label = l.label ? ` (${l.label})` : '';
+    return `<div class="row"><span>${l.it.name}${label} × ${l.n}</span><span>₹${l.n * l.price}</span></div>`;
+  });
+  document.getElementById('orderList').innerHTML = rows.length ? rows.join('') : '<p style="color:#aaa;text-align:center">No items selected</p>';
+  document.getElementById('orderTotal').textContent = getTotal();
+  document.getElementById('orderDate').textContent = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  document.getElementById('modal').style.display = 'flex';
+}
+function closeOrder() { document.getElementById('modal').style.display = 'none'; }
+
+/* ====== KITCHEN WHATSAPP NUMBER ======
+   Put the kitchen's number with country code, digits only, no + or spaces.
+   Example for India: '919876543210'
+*/
+const KITCHEN_NUMBER = '919131288368';
+
+function sendToKitchen() {
+  const items = lines();
+  if (!items.length) { alert('Please select at least one item first.'); return; }
+
+  const table = document.getElementById('tableNo').value.trim();
+  if (!table) { alert('Please enter your table number.'); document.getElementById('tableNo').focus(); return; }
+
+  const name = document.getElementById('custName').value.trim();
+  const note = document.getElementById('custNote').value.trim();
+
+  let msg = '*NEW ORDER - HEGZOR*\n';
+  msg += 'Table: ' + table + '\n';
+  msg += 'Time: ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + '\n';
+  if (name) msg += 'Name: ' + name + '\n';
+  msg += '------------------\n';
+  items.forEach(l => {
+    const label = l.label ? ' (' + l.label + ')' : '';
+    msg += l.it.name + label + ' x ' + l.n + ' = Rs.' + (l.n * l.price) + '\n';
+  });
+  msg += '------------------\n';
+  msg += '*Total: Rs.' + getTotal() + '*\n';
+  if (note) msg += 'Note: ' + note + '\n';
+
+  window.open('https://wa.me/' + KITCHEN_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+document.getElementById('sections').innerHTML = sections.map(sec =>
+  `<h2 class="section" id="sec-${sec.id}">${sec.title}</h2><div id="list-${sec.id}"></div>`).join('');
+document.querySelector('#nav .pills').innerHTML = sections.map((sec, i) =>
+  `<a href="#sec-${sec.id}"${i === 0 ? ' class="active"' : ''}>${sec.pill}</a>`).join('');
+sections.forEach(sec => render(sec.items, 'list-' + sec.id));
+
+// reveal each menu item as it scrolls into view
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.item').forEach(el => io.observe(el));
+
+// gold scroll-progress line at the very top
+const secs = [...document.querySelectorAll('h2.section')];
+const navLinks = [...document.querySelectorAll('#nav a')];
+const toTop = document.getElementById('toTop');
+
+function spy() {   // highlight the nav pill of the section you are in
+  let cur = 0;
+  const off = document.querySelector('header').offsetHeight + document.getElementById('nav').offsetHeight + 40;
+  secs.forEach((s, i) => { if (!s.classList.contains('hide') && s.getBoundingClientRect().top < off) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('active', i === cur));
+}
+
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1);
+  document.getElementById('progress').style.width = (p * 100) + '%';
+  toTop.classList.toggle('show', h.scrollTop > 400);
+  spy();
+}, { passive: true });
+
+// keep the category bar right under the header
+function setHH() {
+  const root = document.documentElement.style;
+  root.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
+  root.setProperty('--nh', document.getElementById('nav').offsetHeight + 'px');
+}
+setHH(); addEventListener('resize', setHH);
+if (document.fonts) document.fonts.ready.then(setHH);
+
+// spotlight that follows the mouse on each card
+document.querySelectorAll('.item').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+// soft gold glow that follows the cursor (desktop)
+const glow = document.getElementById('glow');
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+  glow.style.opacity = 1;
+});
+
+// floating gold dust in the background
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('dust'), ctx = c.getContext('2d');
+  let w, h; const P = [];
+  function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  addEventListener('resize', size); size();
+  for (let i = 0; i < 45; i++) P.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .4, s: Math.random() * .4 + .1, a: Math.random() * 6.28 });
+  (function tick() {
+    ctx.clearRect(0, 0, w, h);
+    P.forEach(p => {
+      p.y -= p.s; p.x += Math.sin(p.a += 0.01) * .3;
+      if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+      ctx.fillStyle = 'rgba(235,200,100,' + (0.25 + 0.35 * Math.abs(Math.sin(p.a))) + ')';
+      ctx.shadowColor = '#d4af37'; ctx.shadowBlur = 8; ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ====== SEARCH ======
+   Matches dish name, description, badge and variant names (e.g. "paneer momos", "masala chai").
+   If the search points at one specific variant, that variant is selected automatically
+   so the customer can press + straight away.
+*/
+const searchEl = document.getElementById('search');
+const clearBtn = document.getElementById('clearSearch');
+const noRes = document.getElementById('noResults');
+const norm = s => (s || '').toLowerCase().trim();
+
+function filterMenu(scroll) {
+  const raw = searchEl.value;
+  const words = norm(raw).split(/\s+/).filter(Boolean);
+  let shown = 0;
+
+  all.forEach(it => {
+    const el = document.getElementById('photo-' + it.id).closest('.item');
+    const labels = (it.variants || []).map(v => norm(v.label));
+    const hay = norm([it.name, it.desc, it.badge, ...labels].join(' '));
+    const ok = words.every(w => hay.includes(w));
+    el.classList.toggle('hide', !ok);
+
+    if (ok && words.length) {
+      shown++;
+      el.classList.add('show');
+      // exactly one variant matches the search -> select it for the customer
+      if (it.variants) {
+        const hits = labels.map((l, i) => words.some(w => l.includes(w)) ? i : -1).filter(i => i >= 0);
+        if (hits.length === 1 && (variantSel[it.id] || 0) !== hits[0]) {
+          pickVariant(it.id, hits[0], el.querySelectorAll('.v-btn')[hits[0]]);
+        }
+      }
+    } else if (ok) shown++;
+  });
+
+  // keep the left/right zig-zag tidy and hide section titles with nothing in them
+  let firstTitle = null;
+  document.querySelectorAll('h2.section').forEach(h => {
+    const vis = [...h.nextElementSibling.querySelectorAll('.item:not(.hide)')];
+    vis.forEach((el, i) => el.classList.toggle('right', i % 2 === 1));
+    h.classList.toggle('hide', vis.length === 0);
+    if (vis.length && !firstTitle) firstTitle = h;
+  });
+
+  clearBtn.style.display = raw ? 'block' : 'none';
+  noRes.style.display = (words.length && shown === 0) ? 'block' : 'none';
+  document.getElementById('noQuery').textContent = raw.trim();
+
+  if (scroll && words.length) (shown ? firstTitle : noRes).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(spy, 50);
+}
+
+function clearSearch() {
+  searchEl.value = '';
+  filterMenu(false);
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+searchEl.addEventListener('input', () => filterMenu(true));
+clearBtn.addEventListener('click', () => { searchEl.value = ''; filterMenu(false); searchEl.focus(); });
+searchEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchEl.blur();            // closes the phone keyboard
+  if (e.key === 'Escape') { searchEl.value = ''; filterMenu(false); searchEl.blur(); }
+});
+
+// intro splash: fades out by itself, or tap to skip
+const splash = document.getElementById('splash');
+function hideSplash() { splash.classList.add('hide'); setTimeout(() => splash.remove(), 1000); }
+setTimeout(hideSplash, 3200);
+splash.addEventListener('click', hideSplash);
+</script>
+</body>
+</html>
